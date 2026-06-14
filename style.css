@@ -509,28 +509,22 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
   font-weight: 600;
   backdrop-filter: blur(4px);
 }
-/* Same collage image split: left=before(dirty), right=after(clean) */
 .gallery-img {
+  width: 100%;
   height: 240px;
-  background-repeat: no-repeat;
-  background-size: 200% auto;
-  background-position: center center;
-  transition: background-position 0.6s ease;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, filter 0.4s ease;
 }
-
-.pair1-before,
-.pair1-after {
-  background-image: url('https://static.vecteezy.com/system/resources/previews/070/585/787/non_2x/before-and-after-cleaning-dirty-bathroom-faucet-and-sink-with-green-algae-and-grime-photo.jpeg');
+.gallery-before {
+  filter: saturate(0.7) brightness(0.88) contrast(1.05);
 }
-.pair1-before { background-position: 0% center; }
-.pair1-after  { background-position: 100% center; }
-
-.pair2-before,
-.pair2-after {
-  background-image: url('https://static.vecteezy.com/system/resources/previews/059/307/964/non_2x/before-and-after-cleaning-a-stainless-faucet-with-hard-water-stains-photo.jpg');
+.gallery-after {
+  filter: saturate(1.15) brightness(1.04);
 }
-.pair2-before { background-position: 0% center; }
-.pair2-after  { background-position: 100% center; }
+.gallery-card:hover .gallery-img {
+  transform: scale(1.03);
+}
 .gallery-arrow {
   font-size: 1.6rem;
   color: var(--sky);
